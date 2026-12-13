@@ -8,7 +8,7 @@
 ## English
 
 ### Overview
-Precipitation forecasts are only useful if we know where and when they are reliable. This project compares gridded precipitation forecasts from the **MARS** archive (products HRES, ENS control and ENS extended) with **IMERG** satellite precipitation, and maps three verification metrics for every forecast horizon and every season.
+Precipitation forecasts are only useful if we know where and when they are reliable. This project compares gridded precipitation forecasts from the **ECMWF MARS** archive (products HRES, ENS control and ENS extended) with **IMERG** satellite precipitation, and maps three verification metrics for every forecast horizon and every season.
 
 ### How it works
 1. The IMERG and MARS NetCDF files of each product are opened with `xarray`.
@@ -56,7 +56,7 @@ The NetCDF files and the shapefiles are **not included**: they are very large an
 ## Español
 
 ### Descripción general
-Los pronósticos de precipitación solo son útiles si se sabe dónde y cuándo son confiables. Este proyecto compara pronósticos de precipitación en malla del archivo **MARS** (productos HRES, ENS control y ENS extendido) con la precipitación satelital **IMERG**, y mapea tres métricas de verificación para cada horizonte de pronóstico y cada trimestre.
+Los pronósticos de precipitación solo son útiles si se sabe dónde y cuándo son confiables. Este proyecto compara pronósticos de precipitación en malla del archivo **ECMWF MARS** (productos HRES, ENS control y ENS extendido) con la precipitación satelital **IMERG**, y mapea tres métricas de verificación para cada horizonte de pronóstico y cada trimestre.
 
 ### Cómo funciona
 1. Se abren con `xarray` los archivos NetCDF de IMERG y de MARS de cada producto.
