@@ -18,8 +18,8 @@ from Funciones import *
 from Metricas import *
 
 #Rutas: carpetas donde se almacenan los datos y las figuras (ejemplos genericos)
-ruta_nuevo_mars = '/ruta/datos_mars/'   #contiene 01_NC/<producto>/PPT_MARS_*.nc
-ruta_imerg = '/ruta/datos_imerg/'       #contiene 006_IMERG/04_Historicos/NC/PPT_*_IMERG.nc
+ruta_nuevo_mars = '/ruta/datos_mars/'   
+ruta_imerg = '/ruta/datos_imerg/'       
 ruta_fig = '/ruta/figuras/'             #carpeta donde se guardan las figuras generadas
 
 meses_dict = {1: 'ENE', 2: 'FEB', 3: 'MAR', 4: 'ABR', 5: 'MAY', 6: 'JUN',
