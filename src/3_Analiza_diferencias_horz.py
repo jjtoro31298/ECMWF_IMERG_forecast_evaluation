@@ -36,9 +36,6 @@ comandos = {'HRES':['01', 'D', '2010-01-01', '2024-12-31',11],
 			'ENS':['02', 'D', '2010-01-01', '2024-12-31',16],
 			'ENS_ext':['04', 'S', '2010-01-01', '2024-12-31',6]	}
 
-
-
-
 #box plots
 if True:
 	cuencas = [] #Definir nombres de cuencas
