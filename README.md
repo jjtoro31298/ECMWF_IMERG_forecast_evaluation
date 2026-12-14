@@ -1,13 +1,14 @@
 # MARS Forecast Verification
 **Evaluation of precipitation forecasts: verification against satellite estimates and analysis of differences between forecast horizons (Python)**
+
 **Evaluación de pronósticos de precipitación: verificación frente a estimaciones satelitales y análisis de diferencias entre horizontes de pronóstico (Python)**
 
 ---
 
-## 🇬🇧 English
+## English
 
 ### Overview
-Precipitation forecasts are only useful if we know where, when and at which lead time they are reliable. This repository contains two complementary analyses of the precipitation forecasts of the **MARS** archive (products `HRES`, `ENS` control and `ENS_ext`):
+Precipitation forecasts are only useful if we know where, when and at which lead time they are reliable. This repository contains two complementary analyses of the precipitation forecasts of the **ECMWF MARS** archive (products `HRES`, `ENS` control and `ENS_ext`):
 
 1. **`2_Metricas_MARS.py`** – verification against **IMERG** satellite precipitation: maps of correlation, bias and RMSE for every forecast horizon and season.
 2. **`3_Analiza_diferencias_horz.py`** – how the forecast changes from one horizon to another: box plots by river basin and maps of the difference with respect to a reference horizon.
@@ -28,7 +29,7 @@ Both scripts share the helper modules `Funciones.py` (maps and spatial processin
 **Box plots by basin**
 1. The MARS file of the product is opened, latitudes are sorted, longitudes are converted from 0–360 to −180–180 and the data are cropped to the study domain (lat 3.5–8.0, lon −76.2 to −72).
 2. For each horizon the grid is refined to 0.05° (`cambia_res`) and the grid points inside the basin polygon are selected (`cut`).
-3. The basin-mean precipitation is computed for every date, and a box plot per horizon is drawn for each basin (Sogamoso, Jaguas and San Carlos).
+3. The basin-mean precipitation is computed for every date, and a box plot per horizon is drawn for each basin (It is necessary to determine which watersheds are to be evaluated).
 
 **Difference maps**
 1. For the reference horizon (`horizontes_ultimos`, H9 by default), the difference with every other horizon is calculated and averaged over time.
@@ -75,10 +76,10 @@ The NetCDF files and the shapefiles are **not included**: they are very large an
 
 ---
 
-## 🇪🇸 Español
+## Español
 
 ### Descripción general
-Los pronósticos de precipitación solo son útiles si se sabe dónde, cuándo y con qué horizonte son confiables. Este repositorio contiene dos análisis complementarios de los pronósticos de precipitación del archivo **MARS** (productos `HRES`, `ENS` control y `ENS_ext`):
+Los pronósticos de precipitación solo son útiles si se sabe dónde, cuándo y con qué horizonte son confiables. Este repositorio contiene dos análisis complementarios de los pronósticos de precipitación del archivo **ECMWF MARS** (productos `HRES`, `ENS` control y `ENS_ext`):
 
 1. **`2_Metricas_MARS.py`** – verificación frente a la precipitación satelital **IMERG**: mapas de correlación, bias y RMSE para cada horizonte de pronóstico y cada trimestre.
 2. **`3_Analiza_diferencias_horz.py`** – cómo cambia el pronóstico de un horizonte a otro: diagramas de caja por cuenca y mapas de la diferencia respecto a un horizonte de referencia.
@@ -99,7 +100,7 @@ Ambos scripts comparten los módulos de apoyo `Funciones.py` (mapas y procesamie
 **Diagramas de caja por cuenca**
 1. Se abre el archivo de MARS del producto, se ordenan las latitudes, se convierten las longitudes de 0–360 a −180–180 y se recortan los datos al dominio de estudio (lat 3.5–8.0, lon −76.2 a −72).
 2. Para cada horizonte se refina la malla a 0.05° (`cambia_res`) y se seleccionan los puntos de malla dentro del polígono de la cuenca (`cut`).
-3. Se calcula la precipitación media de la cuenca para cada fecha y se dibuja un diagrama de caja por horizonte para cada cuenca (Sogamoso, Jaguas y San Carlos).
+3. Se calcula la precipitación media de la cuenca para cada fecha y se dibuja un diagrama de caja por horizonte para cada cuenca (Se debe establecer cuáles cuencas se quiere evaluar).
 
 **Mapas de diferencias**
 1. Para el horizonte de referencia (`horizontes_ultimos`, H9 por defecto) se calcula la diferencia con cada uno de los demás horizontes y se promedia en el tiempo.
