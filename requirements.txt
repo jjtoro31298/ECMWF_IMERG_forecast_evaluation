@@ -3,5 +3,8 @@ pandas
 xarray
 netCDF4
 scipy
-matplotlib
+matplotlib<3.9   # center_white_anom() uses matplotlib.cm.get_cmap, removed in matplotlib 3.9
 cartopy
+seaborn
+pyshp
+shapely

@@ -13,6 +13,18 @@ mpl.rcParams['font.family'] = 'serif'
 mpl.rcParams['font.size'] = 14
 
 
+def center_white_anom(cmap, num, bounds, limite):
+	import matplotlib as mtp
+	barcmap = mtp.cm.get_cmap(cmap, num) 
+	barcmap.set_bad(color = 'gray', alpha = 0.5)
+	bar_vals = barcmap(np.arange(num)) #extract those values as an array 
+	pos=np.arange(num)
+	centro= pos[(bounds>-limite) & (bounds<limite)]
+	for i in centro:
+		bar_vals[i] = [1, 1, 1, 1] #change the middle value 
+	newcmap = mtp.colors.LinearSegmentedColormap.from_list("new"+cmap, bar_vals)    
+	return newcmap
+
 def dibujar_malla(ax,minlon, maxlon, deltalon, decim_lon, minlat, maxlat, deltalat, decim_lat, fontsize=9, ticks=True):
 	import numpy as np
 	import matplotlib.pyplot as plt
@@ -133,3 +145,57 @@ def grafica_metricas_trim_total(tipo_graf, prod, fechas_horizonte, ppt_mars_hori
 	fig.tight_layout()
 	plt.savefig(f'{ruta_save}', bbox_inches='tight', dpi=150)
 	plt.close()
+
+def cambia_res(dx, data, lats, lons, norte_sur):
+	repeticiones = round(abs(lats[0] - lats[1]) / dx, 0)
+	delta = dx*repeticiones/2
+	data_new2 = np.repeat(data, int(repeticiones), axis=1)
+	data_new = np.repeat(data_new2, int(repeticiones), axis=2)
+	new_lats = np.round(np.linspace(lats.min()-delta, lats.max()+delta, int(len(lats) * repeticiones), endpoint=True), 2)
+
+	if norte_sur: #cuenado vienen de N a S
+		new_lats = new_lats[::-1]
+	new_lons = np.round(np.linspace(lons.min()-delta, lons.max()+delta, int(len(lons) * repeticiones), endpoint=True), 2)
+	return data_new, new_lats, new_lons
+
+def cut(Shapefile, data, lats, lons):
+	import numpy as np
+	import shapefile
+	from shapely.geometry import Point
+	from shapely.geometry.polygon import Polygon
+	# "Encuentra las latitudes y las longitudes del shapefile"
+	listx=[]
+	listy=[]
+	test = shapefile.Reader(Shapefile)
+	for sr in test.shapeRecords():
+		for xNew,yNew in sr.shape.points:
+			listx.append(xNew)
+			listy.append(yNew)
+	# "Trues y Falses de posiciones que están dentro del shape"
+	lons_lats_vect = np.column_stack((listx, listy))
+	polygon        = Polygon(lons_lats_vect)
+	resultado = []
+	lon_lat   = []
+	for i in lons:
+		for j in lats:
+			lon_lat.append([i,j])
+			point = Point(i, j)
+			resultado.append(polygon.contains(point))
+	result  = np.array(resultado)
+	lon_lat = np.array(lon_lat)
+	# "Posiciones que están dentro del shape"
+	lon_lat_nc = []
+	for i in range(len(result)):
+		if result[i] == True:
+			lon_lat_nc.append(lon_lat[i])
+	lon_lat_nc = np.array(lon_lat_nc)
+	# "Matríz con 1's y NAN's para generar índice"
+	mat_mult = np.zeros((data.shape[1], data.shape[2]))
+	for P in lon_lat_nc:
+		pos_lat = np.where(lats == P[1]) [0][0]
+		pos_lon = np.where(lons == P[0]) [0][0]
+		mat_mult[pos_lat, pos_lon] = 1
+	mat_mult[mat_mult == 0] = np.nan
+	# "Cortando"
+	cut_data = data * mat_mult
+	return cut_data, lon_lat_nc
