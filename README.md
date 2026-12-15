@@ -31,7 +31,7 @@ Both scripts share the helper modules `Funciones.py` (maps and spatial processin
 2. For each horizon the grid is refined to 0.05° (`cambia_res`) and the grid points inside the basin polygon are selected (`cut`).
 3. The basin-mean precipitation is computed for every date, and a box plot per horizon is drawn for each basin (It is necessary to determine which watersheds are to be evaluated).
 
-**Difference maps**
+**Difference maps (only for HRES product)**
 1. For the reference horizon (`horizontes_ultimos`, H9 by default), the difference with every other horizon is calculated and averaged over time.
 2. Two modes are available through `ciclo`: absolute difference in mm/day (`diferencia_abs`, default) or percentage difference (`diferencia_porc`).
 3. The result is drawn as a 3 × 4 panel of maps with a blue–white–red colour bar whose central values are shown in white (`center_white_anom`).
@@ -102,7 +102,7 @@ Ambos scripts comparten los módulos de apoyo `Funciones.py` (mapas y procesamie
 2. Para cada horizonte se refina la malla a 0.05° (`cambia_res`) y se seleccionan los puntos de malla dentro del polígono de la cuenca (`cut`).
 3. Se calcula la precipitación media de la cuenca para cada fecha y se dibuja un diagrama de caja por horizonte para cada cuenca (Se debe establecer cuáles cuencas se quiere evaluar).
 
-**Mapas de diferencias**
+**Mapas de diferencias (solo para producto HRES)**
 1. Para el horizonte de referencia (`horizontes_ultimos`, H9 por defecto) se calcula la diferencia con cada uno de los demás horizontes y se promedia en el tiempo.
 2. Hay dos modos mediante `ciclo`: diferencia absoluta en mm/día (`diferencia_abs`, por defecto) o diferencia porcentual (`diferencia_porc`).
 3. El resultado se dibuja como un panel de mapas de 3 × 4 con una barra de color azul–blanco–rojo cuyos valores centrales se muestran en blanco (`center_white_anom`).
